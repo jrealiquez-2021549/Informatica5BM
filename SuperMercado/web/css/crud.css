@@ -1,0 +1,183 @@
+:root {
+    --primary-color: #4CAF50;
+    --secondary-color: #FFC107;
+    --background-color: #F8F9FA;
+    --dark-color: #212529;
+    --text-color: #495057;
+    --light-gray: #E9ECEF;
+}
+
+/* ********************************** */
+/* MAIN CONTENT         */
+/* ********************************** */
+.main-users {
+    background-color: var(--background-color);
+    padding: 5rem 0;
+}
+
+.users-section {
+    display: grid;
+    grid-template-columns: 1fr 4fr; /* La tabla ahora ocupa 4 veces el ancho del formulario */
+    grid-template-areas:
+        "title ."
+        "form table"
+        "search table";
+    gap: 4rem;
+    align-items: start;
+}
+
+/* Título de la sección */
+.users-title {
+    font-size: 3.8rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    margin-bottom: 3rem;
+    text-shadow: 1px 1px 5px rgba(36, 59, 85, 0.2);
+    text-align: left;
+    grid-area: title;
+}
+
+/* Formulario */
+.users-form {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    background-color: #fff;
+    padding: 3rem;
+    border-radius: 1.2rem;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    grid-area: form;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group label {
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.form-group input {
+    padding: 0.8rem 1rem;
+    font-size: 1.5rem;
+    border: 1.5px solid #ccc;
+    border-radius: 0.6rem;
+    transition: border-color 0.3s ease;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 5px rgba(76, 175, 80, 0.5);
+}
+
+/* Contenedor de búsqueda */
+.search-container {
+    margin-top: 2rem;
+    grid-area: search;
+    display: flex;
+    justify-content: center;
+}
+
+.search-form-static {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    width: 100%;
+}
+
+.input-search {
+    width: 100%;
+    padding: 8px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+/* CRUD Buttons */
+.crud-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: center;
+    margin-top: 2rem;
+}
+
+.btn-crud {
+    background-color: var(--primary-color);
+    color: #fff;
+    border: none;
+    padding: 1rem 2rem;
+    font-size: 1.5rem;
+    border-radius: 1rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.btn-crud:hover {
+    background-color: #388E3C;
+}
+
+/* Tabla */
+.table-wrapper {
+    max-height: 500px;
+    overflow-y: auto;
+    overflow-x: auto;
+    position: relative;
+    background-color: #fff;
+    border-radius: 1.2rem;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    grid-area: table;
+    padding: 1rem;
+}
+
+.users-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.users-table thead th {
+    position: sticky;
+    top: 0;
+    background-color: var(--primary-color);
+    color: #fff;
+    z-index: 10;
+    box-shadow: 0 2px 2px -1px rgba(0, 0, 0, 0.4);
+    text-align: left;
+    padding: 1.5rem 2rem;
+}
+
+.users-table th,
+.users-table td {
+    padding: 1.5rem 2rem;
+    text-align: left;
+}
+
+/* Estilo para los botones dentro de la columna de Acciones */
+.users-table td:last-child {
+    display: flex;
+    gap: 10px; /* Espacio entre los botones */
+}
+
+.users-table tbody tr {
+    border-bottom: 1px solid #e2e2e2;
+    transition: background-color 0.3s ease;
+}
+
+.users-table tbody tr:hover {
+    background-color: #f1f1f1;
+}
+
+/* Media Queries para pantallas más pequeñas */
+@media (max-width: 991px) {
+    .users-section {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "title"
+            "form"
+            "search"
+            "table";
+        gap: 3rem;
+    }
+}
